@@ -51,11 +51,16 @@ export default async function DashboardPage() {
             <div className="grid gap-6 lg:grid-cols-3 mb-8">
                 {/* Profile Card */}
                 <Card className="border-slate-800/50 bg-slate-900/50">
-                    <CardHeader className="pb-3">
+                    <CardHeader className="pb-3 flex-row items-center justify-between space-y-0">
                         <CardTitle className="text-base text-white flex items-center gap-2">
                             <User className="h-4 w-4 text-blue-400" />
                             Профиль
                         </CardTitle>
+                        <Link href="/dashboard/settings">
+                            <Button variant="ghost" size="sm" className="h-8 text-xs text-slate-400 hover:text-white">
+                                Настройки
+                            </Button>
+                        </Link>
                     </CardHeader>
                     <CardContent className="space-y-1.5 text-sm text-slate-400">
                         <p>
