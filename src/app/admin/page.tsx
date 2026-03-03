@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, ShoppingCart, Car, DollarSign, MessageSquare } from "lucide-react";
+import { Users, ShoppingCart, Car, DollarSign, MessageSquare, Download } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -33,6 +33,21 @@ export default async function AdminDashboardPage() {
                     <p className="text-slate-500 mt-1">Аналитика и сводка по платформе</p>
                 </div>
                 <div className="flex gap-4">
+                    <Link href="/admin/leads" className="block p-6 rounded-xl border border-purple-500/20 bg-purple-500/5 hover:bg-purple-500/10 transition-colors">
+                        <div className="flex items-center gap-3 text-purple-400 mb-2">
+                            <MessageSquare className="w-5 h-5" />
+                            <h3 className="font-semibold text-lg">Управление заявками</h3>
+                        </div>
+                        <p className="text-sm text-slate-400">Обработка заявок с формы на Главной странице. Связь с лидами.</p>
+                    </Link>
+
+                    <Link href="/admin/import" className="block p-6 rounded-xl border border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 transition-colors">
+                        <div className="flex items-center gap-3 text-emerald-400 mb-2">
+                            <Download className="w-5 h-5" />
+                            <h3 className="font-semibold text-lg">Парсинг Аукционов</h3>
+                        </div>
+                        <p className="text-sm text-slate-400">API Интеграция с базой Copart и IAAI. Стягивание фото и характеристик по VIN.</p>
+                    </Link>
                     <Link href="/dashboard">
                         <Button variant="outline" className="border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800">
                             В кабинет клиента

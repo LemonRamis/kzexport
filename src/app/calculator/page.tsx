@@ -16,7 +16,11 @@ import {
     Zap,
     ArrowRight,
     Info,
+    TrendingUp,
+    Search,
+    Loader2
 } from "lucide-react";
+import { getMarketAverage } from "@/actions/kolesa";
 
 type CalcConfig = Record<string, number>;
 
@@ -35,6 +39,34 @@ export default function CalculatorPage() {
     const [fuelType, setFuelType] = useState("gasoline");
     const [config, setConfig] = useState<CalcConfig | null>(null);
     const [showResult, setShowResult] = useState(false);
+
+    // Рыночная оценка
+    const [make, setMake] = useState("");
+    const [model, setModel] = useState("");
+    const [year, setYear] = useState("2021");
+    const [marketPrice, setMarketPrice] = useState<number | null>(null);
+    const [marketError, setMarketError] = useState<string | null>(null);
+    const [isFetchingMarket, setIsFetchingMarket] = useState(false);
+
+    async function handleFetchMarketPrice() {
+        if (!make || !model || !year) {
+            setMarketError("Введите Марку, Модель и Год");
+            return;
+        }
+        setIsFetchingMarket(true);
+        setMarketError(null);
+        setMarketPrice(null);
+
+        const res = await getMarketAverage(make, model, parseInt(year, 10));
+
+        if (res.error) {
+            setMarketError(res.error);
+        } else if (res.price) {
+            setMarketPrice(res.price);
+        }
+
+        setIsFetchingMarket(false);
+    }
 
     useEffect(() => {
         const supabase = createBrowserClient(
@@ -121,6 +153,40 @@ export default function CalculatorPage() {
                         <CardTitle className="text-lg text-white">Параметры авто</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-6">
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div>
+                                <label className="text-xs text-slate-400 mb-1 block">Марка</label>
+                                <input
+                                    type="text"
+                                    value={make}
+                                    onChange={(e) => setMake(e.target.value)}
+                                    className="w-full rounded-md border border-slate-700 bg-slate-800/50 py-2 px-3 text-sm text-white focus:border-blue-500 outline-none"
+                                    placeholder="Toyota"
+                                />
+                            </div>
+                            <div>
+                                <label className="text-xs text-slate-400 mb-1 block">Модель</label>
+                                <input
+                                    type="text"
+                                    value={model}
+                                    onChange={(e) => setModel(e.target.value)}
+                                    className="w-full rounded-md border border-slate-700 bg-slate-800/50 py-2 px-3 text-sm text-white focus:border-blue-500 outline-none"
+                                    placeholder="Camry"
+                                />
+                            </div>
+                            <div className="col-span-2 md:col-span-1">
+                                <label className="text-xs text-slate-400 mb-1 block">Год</label>
+                                <input
+                                    type="number"
+                                    value={year}
+                                    onChange={(e) => setYear(e.target.value)}
+                                    className="w-full rounded-md border border-slate-700 bg-slate-800/50 py-2 px-3 text-sm text-white focus:border-blue-500 outline-none"
+                                    placeholder="2021"
+                                />
+                            </div>
+                        </div>
+
                         {/* Price */}
                         <div className="space-y-2">
                             <label className="text-sm text-slate-400 flex items-center gap-1.5">
@@ -167,8 +233,8 @@ export default function CalculatorPage() {
                                         key={value}
                                         onClick={() => setFuelType(value)}
                                         className={`flex items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition-all ${fuelType === value
-                                                ? "border-blue-500 bg-blue-500/10 text-blue-400 shadow-lg shadow-blue-500/10"
-                                                : "border-slate-700 bg-slate-800/30 text-slate-400 hover:border-slate-600 hover:text-white"
+                                            ? "border-blue-500 bg-blue-500/10 text-blue-400 shadow-lg shadow-blue-500/10"
+                                            : "border-slate-700 bg-slate-800/30 text-slate-400 hover:border-slate-600 hover:text-white"
                                             }`}
                                     >
                                         <Icon className="h-4 w-4" />
@@ -240,6 +306,51 @@ export default function CalculatorPage() {
                                     <Info className="h-3 w-3 mt-0.5 shrink-0" />
                                     Курс: 1 USD = {KZT_RATE} KZT. Расчёт ориентировочный, итоговая сумма может отличаться.
                                 </p>
+                            </div>
+
+                            {/* Выгода / Оценка рынка */}
+                            <div className="mt-6 pt-6 border-t border-slate-700">
+                                <h4 className="text-white font-medium mb-3 flex items-center gap-2">
+                                    <TrendingUp className="w-4 h-4 text-emerald-400" />
+                                    Оценить выгоду (Kolesa.kz)
+                                </h4>
+
+                                {!marketPrice ? (
+                                    <div className="space-y-3">
+                                        <Button
+                                            variant="secondary"
+                                            size="sm"
+                                            onClick={handleFetchMarketPrice}
+                                            disabled={isFetchingMarket || !make || !model || !year}
+                                            className="w-full bg-slate-800 text-slate-300 hover:bg-slate-700"
+                                        >
+                                            {isFetchingMarket ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Search className="w-4 h-4 mr-2" />}
+                                            Найти среднюю цену в РК
+                                        </Button>
+                                        {marketError && <p className="text-xs text-red-400">{marketError}</p>}
+                                    </div>
+                                ) : (
+                                    <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-4">
+                                        <div className="flex justify-between items-center mb-1">
+                                            <span className="text-sm text-slate-400">Средняя цена в РК:</span>
+                                            <span className="text-white font-medium">₸{marketPrice.toLocaleString("ru-RU")}</span>
+                                        </div>
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-sm font-semibold text-emerald-400">Ваша выгода:</span>
+                                            <span className="text-lg font-bold text-emerald-400">
+                                                ₸{(marketPrice - totalKzt) > 0 ? (marketPrice - totalKzt).toLocaleString("ru-RU") : "0"}
+                                            </span>
+                                        </div>
+                                        <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            className="w-full mt-3 text-xs text-slate-500 hover:text-white h-7"
+                                            onClick={() => setMarketPrice(null)}
+                                        >
+                                            Пересчитать
+                                        </Button>
+                                    </div>
+                                )}
                             </div>
 
                             {/* CTA */}
