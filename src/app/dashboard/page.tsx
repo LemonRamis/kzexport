@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { createClient } from "@/lib/supabase/server";
 import { getUser } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
@@ -203,10 +204,10 @@ export default async function DashboardPage() {
                                                             <div
                                                                 key={step.key}
                                                                 className={`flex flex-col items-center gap-1 ${isCurrent
-                                                                        ? "text-blue-400"
-                                                                        : isActive
-                                                                            ? "text-blue-400/50"
-                                                                            : "text-slate-700"
+                                                                    ? "text-blue-400"
+                                                                    : isActive
+                                                                        ? "text-blue-400/50"
+                                                                        : "text-slate-700"
                                                                     }`}
                                                             >
                                                                 {isActive ? (

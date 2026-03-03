@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -122,8 +123,8 @@ export default async function AdminOrdersPage() {
                                                         title={s.label}
                                                         disabled={isActive}
                                                         className={`flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-all ${isActive
-                                                                ? s.color + " cursor-default"
-                                                                : "border-slate-700 bg-slate-800/50 text-slate-600 hover:border-slate-600 hover:text-slate-400"
+                                                            ? s.color + " cursor-default"
+                                                            : "border-slate-700 bg-slate-800/50 text-slate-600 hover:border-slate-600 hover:text-slate-400"
                                                             }`}
                                                     >
                                                         <Icon className="h-3.5 w-3.5" />

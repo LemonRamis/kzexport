@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useState } from "react";
@@ -190,10 +191,10 @@ export default function TrackingPage() {
                                             <div className="flex flex-col items-center">
                                                 <div
                                                     className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all ${isCurrent
-                                                            ? "border-blue-500 bg-blue-500/20 text-blue-400 shadow-lg shadow-blue-500/20 animate-pulse"
-                                                            : isCompleted
-                                                                ? "border-blue-500/50 bg-blue-500/10 text-blue-400/70"
-                                                                : "border-slate-700 bg-slate-800 text-slate-600"
+                                                        ? "border-blue-500 bg-blue-500/20 text-blue-400 shadow-lg shadow-blue-500/20 animate-pulse"
+                                                        : isCompleted
+                                                            ? "border-blue-500/50 bg-blue-500/10 text-blue-400/70"
+                                                            : "border-slate-700 bg-slate-800 text-slate-600"
                                                         }`}
                                                 >
                                                     <StepIcon className="h-5 w-5" />
@@ -201,8 +202,8 @@ export default function TrackingPage() {
                                                 {!isLast && (
                                                     <div
                                                         className={`w-0.5 h-12 ${idx < currentStepIdx
-                                                                ? "bg-blue-500/40"
-                                                                : "bg-slate-800"
+                                                            ? "bg-blue-500/40"
+                                                            : "bg-slate-800"
                                                             }`}
                                                     />
                                                 )}
@@ -212,8 +213,8 @@ export default function TrackingPage() {
                                             <div className={`pb-10 ${isLast ? "pb-0" : ""}`}>
                                                 <h4
                                                     className={`font-medium ${isCompleted
-                                                            ? "text-white"
-                                                            : "text-slate-600"
+                                                        ? "text-white"
+                                                        : "text-slate-600"
                                                         }`}
                                                 >
                                                     {step.label}
@@ -225,8 +226,8 @@ export default function TrackingPage() {
                                                 </h4>
                                                 <p
                                                     className={`text-sm mt-0.5 ${isCompleted
-                                                            ? "text-slate-400"
-                                                            : "text-slate-700"
+                                                        ? "text-slate-400"
+                                                        : "text-slate-700"
                                                         }`}
                                                 >
                                                     {step.desc}

@@ -11,7 +11,7 @@ import {
     SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Menu, Car, Calculator, Package, LogIn, LayoutDashboard, X } from "lucide-react";
+import { Menu, Car, Calculator, Package, LogIn, LayoutDashboard } from "lucide-react";
 
 const NAV_LINKS = [
     { href: "/cars", label: "Каталог", icon: Car },
@@ -53,8 +53,8 @@ export default function MobileMenu({ isLoggedIn, userName }: { isLoggedIn: boole
                                 href={href}
                                 onClick={() => setOpen(false)}
                                 className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-colors ${isActive
-                                        ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                                        : "text-slate-400 hover:bg-slate-800/50 hover:text-white"
+                                    ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                                    : "text-slate-400 hover:bg-slate-800/50 hover:text-white"
                                     }`}
                             >
                                 <Icon className="h-4 w-4" />
