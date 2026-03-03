@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Car, Calculator, Shield, Globe, ArrowRight, Clock, CheckCircle2, MapPin, Star } from "lucide-react";
+import AboutSection from "@/components/home/about-section";
+import LeadFormSection from "@/components/home/lead-form-section";
+import TelegramSection from "@/components/home/telegram-section";
+import FaqSection from "@/components/home/faq-section";
 
 const DELIVERIES = [
   {
@@ -85,6 +89,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* About Section */}
+      <AboutSection />
 
       {/* Social Proof — Кейсы доставки */}
       <section className="border-t border-slate-800/50 bg-slate-950">
@@ -193,6 +200,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Marketing & Capture */}
+      <LeadFormSection />
+      <TelegramSection />
+      <FaqSection />
 
       {/* CTA */}
       <section className="border-t border-slate-800/50">

@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, ShoppingCart, Car, DollarSign } from "lucide-react";
+import { Users, ShoppingCart, Car, DollarSign, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -12,15 +12,18 @@ export default async function AdminDashboardPage() {
         { count: usersCount },
         { count: activeLotsCount },
         { data: orders },
+        { count: leadsCount },
     ] = await Promise.all([
         supabase.from("profiles").select("*", { count: "exact", head: true }),
         supabase.from("lots").select("*", { count: "exact", head: true }).eq("is_active", true),
         supabase.from("orders").select("total_price_kzt, status"),
+        supabase.from("leads").select("*", { count: "exact", head: true }),
     ]);
 
     const totalOrders = orders?.length || 0;
     const totalRevenueKzt = orders?.reduce((sum, order) => sum + Number(order.total_price_kzt || 0), 0) || 0;
     const totalRevenueUsd = totalRevenueKzt / 470;
+    const totalLeads = leadsCount || 0;
 
     return (
         <div className="container mx-auto px-4 py-8">
